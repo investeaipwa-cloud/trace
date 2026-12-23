@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HBlIU3Xby7DSfJXxZT4UhHtMbIYAivGKHQvZ7KBOpJM=' 'sha256-IKd9mlGb3v9bR0g7IozpK3aROxwvwf5XPyp3L+62ZxA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://hfumxerwjbsmmevxexix.supabase.co wss://hfumxerwjbsmmevxexix.supabase.co https://lh3.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Trace — veja a localização do seu aparelho pareado em tempo real." />
+    <meta name="theme-color" content="#11182b" />
+
+    <link rel="manifest" href="/trace/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Trace" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/trace/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/trace/icons/favicon-32.png" />
+
+    <title>Trace</title>
+
+    <style>html{background:#11182b}#intro{z-index:3000;color:#fff;-webkit-user-select:none;user-select:none;background:radial-gradient(circle at 50% 42%,#1d2a4a 0,#11182b 60%);flex-direction:column;justify-content:center;align-items:center;transition:opacity .4s;display:flex;position:fixed;top:0;bottom:0;left:0;right:0;overflow:hidden}.no-intro #intro{display:none}#intro svg{width:min(58vw,250px);overflow:visible}#intro .grid{animation:1.1s ease-out both intro-grid}#intro .pins{animation:.35s ease-out both intro-fade}#intro .left{animation:.85s cubic-bezier(.2,.9,.25,1.08) both intro-left}#intro .right{animation:.85s cubic-bezier(.2,.9,.25,1.08) both intro-right}#intro .grid,#intro .dot,#intro .glow,#intro .wave{transform-origin:256px 241px}#intro .glow{animation:.9s ease-out .6s both intro-glow}#intro .dot{animation:.45s cubic-bezier(.3,1.6,.6,1) .6s both intro-dot}#intro .wave{opacity:0;animation:1.5s ease-out .7s infinite intro-wave}#intro .wave+.wave{animation-delay:1.05s}#intro .name{letter-spacing:.04em;margin-top:12px;font:800 46px/1.2 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:flex}#intro .name span{animation:intro-letter .5s calc(.75s + var(--i) * 70ms) cubic-bezier(.2, .8, .2, 1) both}#intro .stage{flex-direction:column;align-items:center;transition:transform .4s ease-in;display:flex}#intro.out{opacity:0}#intro.out .stage{transform:scale(1.14)}@keyframes intro-grid{0%{opacity:0;transform:scale(.6)}}@keyframes intro-fade{0%{opacity:0}}@keyframes intro-left{0%{transform:translate(-230px,-50px)}}@keyframes intro-right{0%{transform:translate(230px,-50px)}}@keyframes intro-glow{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.35)}}@keyframes intro-dot{0%{opacity:0;transform:scale(0)}}@keyframes intro-wave{0%{opacity:.75;transform:scale(.1)}to{opacity:0;transform:scale(1)}}@keyframes intro-letter{0%{opacity:0;transform:translateY(22px)}}@media (prefers-reduced-motion:reduce){#intro *,#intro.out .stage{animation:none!important;transform:none!important}}</style>
+    <script>
+      // Não repete ao voltar do login do Google nem quando o app se recarrega sozinho para atualizar (main.tsx).
+      try {
+        if (sessionStorage.getItem('trace.skipIntro') || /access_token=|error=|[?&]code=/.test(location.href))
+          document.documentElement.classList.add('no-intro')
+        sessionStorage.removeItem('trace.skipIntro')
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/trace/assets/index-DFYYehyR.js"></script>
+    <link rel="stylesheet" crossorigin href="/trace/assets/index-2xfLHJVu.css">
+  </head>
+  <body class="bg-ink text-slate-100 antialiased">
+    <div id="intro" aria-hidden="true">
+      <div class="stage">
+        <svg viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="in-l" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#22b8f0" /><stop offset="1" stop-color="#4f46e5" /></linearGradient>
+            <linearGradient id="in-r" x1="0.1" y1="0" x2="0.6" y2="1"><stop offset="0.15" stop-color="#c238f5" /><stop offset="0.65" stop-color="#2fae86" /><stop offset="1" stop-color="#22c566" /></linearGradient>
+            <radialGradient id="in-g"><stop stop-color="#67e8f9" stop-opacity="0.75" /><stop offset="1" stop-color="#3b82f6" stop-opacity="0" /></radialGradient>
+            <clipPath id="in-c"><path d="M0 241h512v271H0z" /></clipPath>
+          </defs>
+          <g class="grid" fill="none" stroke="#7c93c4" stroke-opacity="0.2" stroke-width="3">
+            <circle cx="256" cy="241" r="116" /><circle cx="256" cy="241" r="193" /><circle cx="256" cy="241" r="270" />
+            <path d="M-14 241h540M256 -29v540M65 50l382 382M447 50L65 432" />
+          </g>
+          <g fill="none" stroke="#5eead4" stroke-width="4"><circle class="wave" cx="256" cy="241" r="330" /><circle class="wave" cx="256" cy="241" r="330" /></g>
+          <g class="pins" fill-rule="evenodd" stroke-width="7" stroke-linejoin="round">
+            <path class="left" fill="url(#in-l)" stroke="#7cc4fa" d="M83 324A132 132 0 1 1 287 324L198 434Q185 450 172 434ZM97 241a88 88 0 1 0 176 0a88 88 0 1 0 -176 0Z" />
+            <path class="right" fill="url(#in-r)" stroke="#d5b3f0" d="M225 324A132 132 0 1 1 429 324L340 434Q327 450 314 434ZM239 241a88 88 0 1 0 176 0a88 88 0 1 0 -176 0Z" />
+            <g class="left"><path clip-path="url(#in-c)" fill="url(#in-l)" stroke="#7cc4fa" d="M83 324A132 132 0 1 1 287 324L198 434Q185 450 172 434ZM97 241a88 88 0 1 0 176 0a88 88 0 1 0 -176 0Z" /></g>
+          </g>
+          <circle class="glow" cx="256" cy="241" r="62" fill="url(#in-g)" />
+          <circle class="dot" cx="256" cy="241" r="11" fill="#7ff5f0" />
+        </svg>
+        <div class="name"><span style="--i: 0">T</span><span style="--i: 1">r</span><span style="--i: 2">a</span><span style="--i: 3">c</span><span style="--i: 4">e</span></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      ;(function () {
+        var intro = document.getElementById('intro')
+        if (document.documentElement.classList.contains('no-intro')) return intro.remove()
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        var start = Date.now()
+        var skip = false
+        intro.addEventListener('click', function () { skip = true })
+        // Sai quando o efeito terminou (ou com um toque) E o app já está desenhado; no máximo em 10 s.
+        var timer = setInterval(function () {
+          var t = Date.now() - start
+          var ready = document.getElementById('root').childElementCount > 0
+          if (t < 10000 && !(ready && (skip || t >= (still ? 700 : 1800)))) return
+          clearInterval(timer)
+          intro.classList.add('out')
+          setTimeout(function () { intro.remove() }, 420)
+        }, 50)
+      })()
+    </script>
+    <noscript><style>#intro{display:none!important}</style>O Trace precisa de JavaScript ativado.</noscript>
+  </body>
+</html>
